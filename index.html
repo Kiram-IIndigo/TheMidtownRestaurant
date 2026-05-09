@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Midtown Restaurant — Ilidža, Sarajevo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f5ede3;
+        --warm-white: #faf7f2;
+        --espresso: #2c1810;
+        --clay: #8b5e3c;
+        --terracotta: #c2703e;
+        --sage: #7a8b6f;
+        --gold: #c9a96e;
+        --gold-light: #e8d5a8;
+        --charcoal: #3a3a3a;
+        --soft-brown: #a0816c;
+        --blush: #e8d5c4;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Source Sans 3", sans-serif;
+        background: var(--warm-white);
+        color: var(--espresso);
+        overflow-x: hidden;
+      }
+
+      /* ===== NAV ===== */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition:
+          background 0.4s,
+          box-shadow 0.4s;
+      }
+      nav.scrolled {
+        background: rgba(44, 24, 16, 0.95);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(10px);
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--gold-light);
+        letter-spacing: 1px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--gold-light);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--terracotta);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .nav-links a:hover {
+        color: var(--terracotta);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 110;
+      }
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background: var(--gold-light);
+        transition: 0.3s;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          #2c1810 0%,
+          #4a2c1a 40%,
+          #3d2015 100%
+        );
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(194, 112, 62, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 30%,
+            rgba(201, 169, 110, 0.1) 0%,
+            transparent 50%
+          );
+      }
+      .hero-texture {
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23C9A96E' stroke-width='0.5'/%3E%3C/svg%3E");
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem;
+        animation: fadeUp 1.2s ease-out;
+      }
+      .hero-tagline {
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--terracotta);
+        margin-bottom: 1.5rem;
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 7vw, 5.5rem);
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+      }
+      .hero-subtitle {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        color: var(--gold);
+        margin-bottom: 2rem;
+        font-weight: 400;
+      }
+      .hero-divider {
+        width: 60px;
+        height: 1px;
+        background: var(--terracotta);
+        margin: 0 auto 1.5rem;
+      }
+      .hero-info {
+        font-size: 0.9rem;
+        color: var(--blush);
+        letter-spacing: 1px;
+        line-height: 1.8;
+      }
+      .hero-cta {
+        display: inline-block;
+        margin-top: 2.5rem;
+        padding: 0.9rem 2.5rem;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        text-decoration: none;
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-weight: 500;
+        transition: all 0.4s;
+      }
+      .hero-cta:hover {
+        background: var(--gold);
+        color: var(--espresso);
+      }
+
+      /* ===== SECTION SHARED ===== */
+      section {
+        padding: 5rem 2rem;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+      .section-label {
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--terracotta);
+        margin-bottom: 0.8rem;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--espresso);
+        font-weight: 600;
+      }
+      .section-line {
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+        margin: 1rem auto 0;
+      }
+
+      /* ===== ABOUT ===== */
+      .about {
+        background: var(--cream);
+        text-align: center;
+        max-width: 100%;
+      }
+      .about-text {
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: var(--charcoal);
+        font-weight: 300;
+      }
+      .about-features {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .about-feature {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--clay);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+      .about-feature svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--terracotta);
+        fill: none;
+        stroke-width: 1.5;
+      }
+
+      /* ===== MENU ===== */
+      .menu {
+        background: var(--warm-white);
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .menu-categories {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 3rem;
+      }
+      .menu-cat-btn {
+        padding: 0.55rem 1.4rem;
+        border: 1px solid var(--blush);
+        background: transparent;
+        color: var(--clay);
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-radius: 0;
+      }
+      .menu-cat-btn.active,
+      .menu-cat-btn:hover {
+        background: var(--espresso);
+        color: var(--cream);
+        border-color: var(--espresso);
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1px;
+        background: var(--blush);
+        border: 1px solid var(--blush);
+      }
+      .menu-item {
+        background: var(--warm-white);
+        padding: 1.5rem 1.8rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        transition: background 0.3s;
+      }
+      .menu-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+      .menu-item:hover {
+        background: var(--cream);
+      }
+      .menu-item-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--espresso);
+        margin-bottom: 0.3rem;
+      }
+      .menu-item-desc {
+        font-size: 0.85rem;
+        color: var(--soft-brown);
+        line-height: 1.5;
+        font-weight: 300;
+      }
+      .menu-item-price {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        color: var(--terracotta);
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .menu-section-hidden {
+        display: none;
+      }
+
+      /* ===== REVIEWS ===== */
+      .reviews {
+        background: var(--espresso);
+        padding: 5rem 2rem;
+      }
+      .reviews .section-label {
+        color: var(--terracotta);
+      }
+      .reviews .section-title {
+        color: var(--cream);
+      }
+      .reviews .section-line {
+        background: var(--terracotta);
+      }
+
+      .rating-display {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .rating-number {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        color: var(--gold);
+        font-weight: 700;
+        line-height: 1;
+      }
+      .rating-stars {
+        color: var(--gold);
+        font-size: 1.2rem;
+        margin: 0.5rem 0;
+        letter-spacing: 4px;
+      }
+      .rating-count {
+        color: var(--blush);
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+      }
+
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .review-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(201, 169, 110, 0.15);
+        padding: 2rem;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .review-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(201, 169, 110, 0.35);
+      }
+      .review-stars {
+        color: var(--gold);
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+      }
+      .review-text {
+        color: var(--blush);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        font-weight: 300;
+        font-style: italic;
+        margin-bottom: 1.2rem;
+      }
+      .review-author {
+        font-size: 0.8rem;
+        color: var(--gold);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      /* ===== LOCATION ===== */
+      .location {
+        background: var(--cream);
+        text-align: center;
+      }
+      .location-content {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .location-address {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        color: var(--espresso);
+        margin-bottom: 0.5rem;
+      }
+      .location-detail {
+        font-size: 0.95rem;
+        color: var(--clay);
+        line-height: 2;
+      }
+      .location-map {
+        margin-top: 2.5rem;
+        width: 100%;
+        max-width: 700px;
+        height: 300px;
+        border: 1px solid var(--blush);
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .location-map iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        filter: sepia(15%) saturate(80%);
+      }
+      .location-badges {
+        display: flex;
+        justify-content: center;
+        gap: 2.5rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+      .location-badge {
+        font-size: 0.8rem;
+        color: var(--clay);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: var(--espresso);
+        text-align: center;
+        padding: 3rem 2rem;
+        border-top: 1px solid rgba(201, 169, 110, 0.15);
+      }
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--gold-light);
+        margin-bottom: 0.5rem;
+      }
+      .footer-text {
+        color: var(--soft-brown);
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-links.open {
+          display: flex;
+          flex-direction: column;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          background: rgba(44, 24, 16, 0.97);
+          justify-content: center;
+          align-items: center;
+          gap: 2.5rem;
+          z-index: 105;
+        }
+        .nav-links.open a {
+          font-size: 1.1rem;
+        }
+        section {
+          padding: 3.5rem 1.2rem;
+        }
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+        .reviews-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-features {
+          gap: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-logo">MIDTOWN</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" onclick="closeNav()">About</a></li>
+        <li><a href="#menu" onclick="closeNav()">Menu</a></li>
+        <li><a href="#reviews" onclick="closeNav()">Reviews</a></li>
+        <li><a href="#location" onclick="closeNav()">Visit</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-texture"></div>
+      <div class="hero-content">
+        <p class="hero-tagline">Ilidža, Sarajevo</p>
+        <h1 class="hero-title">The Midtown<br />Restaurant</h1>
+        <p class="hero-subtitle">Authentic Turkish & Mediterranean Cuisine</p>
+        <div class="hero-divider"></div>
+        <p class="hero-info">Family-run · Halal · Open daily from 09:00</p>
+        <a href="#menu" class="hero-cta">Explore Our Menu</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="section-header fade-in">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Welcome to Midtown</h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="about-text fade-in">
+        Nestled in the heart of Ilidža, The Midtown Restaurant is a family-run
+        gem bringing the rich flavors of Turkish and Mediterranean cuisine to
+        Sarajevo. Father Bilal, son Amar, and daughter Bilge welcome every guest
+        like family — serving freshly prepared dishes with warmth, care, and a
+        smile. From signature kebabs grilled to perfection to traditional stews
+        simmered with love, every plate tells a story of heritage and
+        hospitality.
+      </p>
+      <div class="about-features fade-in">
+        <div class="about-feature">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v18M3 12h18" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          Halal
+        </div>
+        <div class="about-feature">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M3 12h2m14 0h2M12 3v2m0 14v2m-7.07-2.93l1.41-1.41m11.32-11.32l1.41-1.41M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41"
+            />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+          Open Terrace
+        </div>
+        <div class="about-feature">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"
+            />
+          </svg>
+          Free WiFi
+        </div>
+        <div class="about-feature">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
+            />
+          </svg>
+          Vegan Options
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu">
+      <div class="section-header fade-in">
+        <p class="section-label">Our Menu</p>
+        <h2 class="section-title">A Taste of Tradition</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="menu-categories fade-in" id="menuCategories">
+        <button class="menu-cat-btn active" data-cat="signature">
+          Signature
+        </button>
+        <button class="menu-cat-btn" data-cat="meat">Meat Dishes</button>
+        <button class="menu-cat-btn" data-cat="kebabs">Kebabs & Spoon</button>
+        <button class="menu-cat-btn" data-cat="wraps">Wraps & Dürüm</button>
+        <button class="menu-cat-btn" data-cat="burgers">Burgers</button>
+        <button class="menu-cat-btn" data-cat="salads">Salads</button>
+        <button class="menu-cat-btn" data-cat="mezze">Mezze & Sides</button>
+        <button class="menu-cat-btn" data-cat="breakfast">Breakfast</button>
+        <button class="menu-cat-btn" data-cat="drinks">Drinks</button>
+      </div>
+
+      <!-- SIGNATURE -->
+      <div class="menu-grid fade-in" data-section="signature">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Traditional Stewed Meat "Kavurma"</div>
+            <div class="menu-item-desc">
+              Traditionally fried beef with spices and butter in a pan.
+            </div>
+          </div>
+          <div class="menu-item-price">35 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Midtown Mixed Grill</div>
+            <div class="menu-item-desc">
+              Veal, chicken, lamb and red meat — our ultimate platter.
+            </div>
+          </div>
+          <div class="menu-item-price">50 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mutton Mendi</div>
+            <div class="menu-item-desc">
+              Slow-roasted lamb on fragrant yellow rice and seasoned vegetables.
+            </div>
+          </div>
+          <div class="menu-item-price">25 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Chicken Mendi</div>
+            <div class="menu-item-desc">
+              Chicken over fragrant yellow rice with oriental spices.
+            </div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Fajita</div>
+            <div class="menu-item-desc">
+              Strips of beef or chicken with peppers and onions with tortillas.
+            </div>
+          </div>
+          <div class="menu-item-price">30 KM</div>
+        </div>
+      </div>
+
+      <!-- MEAT DISHES -->
+      <div class="menu-grid menu-section-hidden fade-in" data-section="meat">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Doner Plate</div>
+            <div class="menu-item-desc">
+              Seasoned slices of beef, vegetables, salad and rice.
+            </div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Kofte Plate</div>
+            <div class="menu-item-desc">
+              Traditional Turkish kebabs on a plate.
+            </div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Chicken Shish Kebab</div>
+            <div class="menu-item-desc">
+              Grilled chicken skewers marinated in spices.
+            </div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Beef Shish Kebab</div>
+            <div class="menu-item-desc">
+              Grilled beef or veal marinated in spices.
+            </div>
+          </div>
+          <div class="menu-item-price">25 KM</div>
+        </div>
+      </div>
+
+      <!-- KEBABS & SPOON -->
+      <div class="menu-grid menu-section-hidden fade-in" data-section="kebabs">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Ali Nazik Kebab</div>
+            <div class="menu-item-desc">
+              Beef with fried eggplant and yogurt with garlic.
+            </div>
+          </div>
+          <div class="menu-item-price">30 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Kofte With Yogurt Sauce</div>
+            <div class="menu-item-desc">
+              Meatballs on butter pita bread with yogurt and tomato sauce.
+            </div>
+          </div>
+          <div class="menu-item-price">30 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Tantuni Yogurt</div>
+            <div class="menu-item-desc">
+              Veal or chicken in lavash with white yogurt and butter sauce.
+            </div>
+          </div>
+          <div class="menu-item-price">27 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Beyti Kebab</div>
+            <div class="menu-item-desc">
+              Veal in lavash, sliced, with yogurt and tomato sauce.
+            </div>
+          </div>
+          <div class="menu-item-price">30 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Zeytinyağlı Fasulye</div>
+            <div class="menu-item-desc">Green beans cooked in olive oil.</div>
+          </div>
+          <div class="menu-item-price">30 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Bamya</div>
+            <div class="menu-item-desc">
+              Traditional okra stew in tomato sauce.
+            </div>
+          </div>
+          <div class="menu-item-price">30 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Turkish Dolma</div>
+            <div class="menu-item-desc">
+              Vine leaves stuffed with rice and spices.
+            </div>
+          </div>
+          <div class="menu-item-price">25 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Karnıyarık</div>
+            <div class="menu-item-desc">
+              Eggplant stuffed with minced meat and vegetables.
+            </div>
+          </div>
+          <div class="menu-item-price">30 KM</div>
+        </div>
+      </div>
+
+      <!-- WRAPS & DURUM -->
+      <div class="menu-grid menu-section-hidden fade-in" data-section="wraps">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hallim Premium Wrap</div>
+            <div class="menu-item-desc">Grilled halloumi cheese with eggs.</div>
+          </div>
+          <div class="menu-item-price">12 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hallim Wrap</div>
+            <div class="menu-item-desc">
+              Grilled halloumi cheese wrapped in lavash.
+            </div>
+          </div>
+          <div class="menu-item-price">10 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Bazlama Mixed Toast</div>
+            <div class="menu-item-desc">
+              Turkish flatbread toast with various fillings.
+            </div>
+          </div>
+          <div class="menu-item-price">15 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hallim And Sucuk Wrap</div>
+            <div class="menu-item-desc">
+              Grilled halloumi cheese with Turkish sausage.
+            </div>
+          </div>
+          <div class="menu-item-price">15 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Falafel Wrap</div>
+            <div class="menu-item-desc">
+              Falafel with tahini sauce and fresh vegetables.
+            </div>
+          </div>
+          <div class="menu-item-price">12 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Chicken Wrap</div>
+            <div class="menu-item-desc">
+              Grilled chicken and fresh vegetables.
+            </div>
+          </div>
+          <div class="menu-item-price">10 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Atom Wrap</div>
+            <div class="menu-item-desc">
+              Mixed beef and chicken with melted cheese.
+            </div>
+          </div>
+          <div class="menu-item-price">14 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Falafel Plate</div>
+            <div class="menu-item-desc">
+              Falafels with salad, hummus and tahini sauce.
+            </div>
+          </div>
+          <div class="menu-item-price">17 KM</div>
+        </div>
+      </div>
+
+      <!-- BURGERS -->
+      <div class="menu-grid menu-section-hidden fade-in" data-section="burgers">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Double Burger</div>
+            <div class="menu-item-desc">Two layers of beef with fries.</div>
+          </div>
+          <div class="menu-item-price">25 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Special Burger</div>
+            <div class="menu-item-desc">
+              Combination of beef and chicken with fries.
+            </div>
+          </div>
+          <div class="menu-item-price">25 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Falafel Burger</div>
+            <div class="menu-item-desc">
+              Falafel with fresh vegetables and French fries.
+            </div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Cheese Burger</div>
+            <div class="menu-item-desc">
+              Beef burger with melted cheese and fries.
+            </div>
+          </div>
+          <div class="menu-item-price">17 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Chicken Burger</div>
+            <div class="menu-item-desc">Grilled fillets with fries.</div>
+          </div>
+          <div class="menu-item-price">15 KM</div>
+        </div>
+      </div>
+
+      <!-- SALADS -->
+      <div class="menu-grid menu-section-hidden fade-in" data-section="salads">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mediterranean Salad</div>
+            <div class="menu-item-desc">
+              Mixed greens, vegetables, olives and feta cheese.
+            </div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Tuna Salad</div>
+            <div class="menu-item-desc">Tuna, greens, corn and vegetables.</div>
+          </div>
+          <div class="menu-item-price">25 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Meat Salad</div>
+            <div class="menu-item-desc">Grilled beef and fresh vegetables.</div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Chicken Salad</div>
+            <div class="menu-item-desc">Grilled chicken over lettuce.</div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Caesar Salad</div>
+            <div class="menu-item-desc">
+              Romaine lettuce, parmesan and croutons.
+            </div>
+          </div>
+          <div class="menu-item-price">20 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Arabic Salad</div>
+            <div class="menu-item-desc">
+              Tomato, cucumber, parsley, mint and onion.
+            </div>
+          </div>
+          <div class="menu-item-price">17 KM</div>
+        </div>
+      </div>
+
+      <!-- MEZZE & SIDES -->
+      <div class="menu-grid menu-section-hidden fade-in" data-section="mezze">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mutabbal</div>
+            <div class="menu-item-desc">
+              Smoked eggplant, tahini and yogurt spread.
+            </div>
+          </div>
+          <div class="menu-item-price">12 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Baba Ghanoush</div>
+            <div class="menu-item-desc">
+              Roasted eggplant with tahini, oil and lemon.
+            </div>
+          </div>
+          <div class="menu-item-price">12 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hummus</div>
+            <div class="menu-item-desc">
+              Creamy chickpea dip with tahini, olive oil and a hint of lemon.
+            </div>
+          </div>
+          <div class="menu-item-price">10 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Rice</div>
+            <div class="menu-item-desc">Aromatic yellow rice.</div>
+          </div>
+          <div class="menu-item-price">8 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Bosnian Burek</div>
+            <div class="menu-item-desc">
+              A traditional pastry filled with minced meat.
+            </div>
+          </div>
+          <div class="menu-item-price">10 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">French Fries</div>
+            <div class="menu-item-desc">Crispy golden French fries.</div>
+          </div>
+          <div class="menu-item-price">7 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Chicken Nuggets</div>
+            <div class="menu-item-desc">Crispy chicken medallions.</div>
+          </div>
+          <div class="menu-item-price">15 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Onion Rings</div>
+            <div class="menu-item-desc">Crispy fried onion rings.</div>
+          </div>
+          <div class="menu-item-price">15 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Extra Lavash Bread</div>
+            <div class="menu-item-desc">
+              A freshly baked piece of lavash bread.
+            </div>
+          </div>
+          <div class="menu-item-price">2 KM</div>
+        </div>
+      </div>
+
+      <!-- BREAKFAST -->
+      <div
+        class="menu-grid menu-section-hidden fade-in"
+        data-section="breakfast"
+      >
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mixed Omelette</div>
+            <div class="menu-item-desc">
+              An omelet with various vegetables and cheese.
+            </div>
+          </div>
+          <div class="menu-item-price">15 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Menemen With Cheese</div>
+            <div class="menu-item-desc">
+              Scrambled eggs with tomatoes, peppers and melted cheese.
+            </div>
+          </div>
+          <div class="menu-item-price">15 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Omelette With Cheese</div>
+            <div class="menu-item-desc">An omelet stuffed with cheese.</div>
+          </div>
+          <div class="menu-item-price">12 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Menemen</div>
+            <div class="menu-item-desc">
+              Scrambled eggs with tomatoes and green peppers.
+            </div>
+          </div>
+          <div class="menu-item-price">10 KM</div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-grid menu-section-hidden fade-in" data-section="drinks">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Turkish Coffee</div>
+            <div class="menu-item-desc">Traditional strong Turkish coffee.</div>
+          </div>
+          <div class="menu-item-price">4 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Turkish Tea</div>
+            <div class="menu-item-desc">Classic Turkish black tea.</div>
+          </div>
+          <div class="menu-item-price">3 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Grand Turkish Tea</div>
+            <div class="menu-item-desc">
+              Large serving of Turkish black tea.
+            </div>
+          </div>
+          <div class="menu-item-price">5 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Turkish Tea With Milk</div>
+            <div class="menu-item-desc">
+              Turkish black tea served with milk.
+            </div>
+          </div>
+          <div class="menu-item-price">5 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Coffee With Milk</div>
+            <div class="menu-item-desc">Instant coffee with milk.</div>
+          </div>
+          <div class="menu-item-price">7 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Milk With Honey</div>
+            <div class="menu-item-desc">
+              Fresh cold or warm milk with honey.
+            </div>
+          </div>
+          <div class="menu-item-price">10 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Homemade Lemonade</div>
+            <div class="menu-item-desc">Refreshing homemade lemonade.</div>
+          </div>
+          <div class="menu-item-price">9 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Fresh Orange Juice</div>
+            <div class="menu-item-desc">Freshly squeezed orange juice.</div>
+          </div>
+          <div class="menu-item-price">9 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Ayran</div>
+            <div class="menu-item-desc">Traditional Turkish yogurt drink.</div>
+          </div>
+          <div class="menu-item-price">4 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Coca-Cola / Pepsi / Fanta / Sprite</div>
+            <div class="menu-item-desc">Refreshing soft drinks.</div>
+          </div>
+          <div class="menu-item-price">4 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Water / Mineral Water</div>
+            <div class="menu-item-desc">Still or sparkling water.</div>
+          </div>
+          <div class="menu-item-price">2 KM</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Iced Tea</div>
+            <div class="menu-item-desc">Refreshing iced tea.</div>
+          </div>
+          <div class="menu-item-price">4 KM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+      <div class="section-header fade-in">
+        <p class="section-label">What Our Guests Say</p>
+        <h2 class="section-title">Kind Words</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="rating-display fade-in">
+        <div class="rating-number">4.9</div>
+        <div class="rating-stars">★ ★ ★ ★ ★</div>
+        <div class="rating-count">43 Reviews on Google</div>
+      </div>
+      <div class="reviews-grid fade-in">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">
+            "Excellent, fresh, quick, made in full view, great presentation and
+            cleanliness. Staff are friendly and helpful. Best meal we had during
+            our stay. It's a hidden gem."
+          </div>
+          <div class="review-author">— YIM</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">
+            "This restaurant is truly a gem. The best food I've eaten during my
+            trip to Bosnia. The barbecue was amazing, the salad tasted great,
+            the presentation was awesome. Truly, A+."
+          </div>
+          <div class="review-author">— Salam Sallam</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">
+            "I'm Turkish, and when I first came to Bosnia, I didn't like the
+            taste of any meat. But when I discovered this shop, it changed my
+            mind. I really found a place with delicious meat."
+          </div>
+          <div class="review-author">— Master</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">
+            "Freshly cooked delicious food every time we visited and service
+            with a smile. Nothing was too much trouble for this lovely
+            family-run restaurant."
+          </div>
+          <div class="review-author">— Imran</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">
+            "Lovely restaurant with attentive, friendly, and efficient service.
+            The food was absolutely delicious, and everything was served quickly
+            without feeling rushed."
+          </div>
+          <div class="review-author">— S H</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">
+            "We enjoyed so much that we came back the next day!"
+          </div>
+          <div class="review-author">— Monique Lehman</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="location" id="location">
+      <div class="section-header fade-in">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Visit Midtown</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="location-content fade-in">
+        <p class="location-address">Dr. Mustafe Pintola 6, Ilidža</p>
+        <p class="location-detail">Sarajevo, Bosnia & Herzegovina</p>
+        <p class="location-detail" style="margin-top: 1rem">
+          Open daily from 09:00
+        </p>
+        <div class="location-badges">
+          <span class="location-badge">🌿 Halal</span>
+          <span class="location-badge">☀️ Open Terrace</span>
+          <span class="location-badge">📶 Free WiFi</span>
+          <span class="location-badge">🌱 Vegan Options</span>
+        </div>
+        <div class="location-map">
+          <iframe
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=The+Midtown+Restaurant,Dr+Mustafe+Pintola+6,Ilidza,Sarajevo&zoom=16"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">The Midtown Restaurant</div>
+      <p class="footer-text">
+        Dr. Mustafe Pintola 6, Ilidža · Sarajevo, Bosnia & Herzegovina
+      </p>
+      <p class="footer-text" style="margin-top: 0.5rem; opacity: 0.6">
+        © 2026 The Midtown Restaurant. All rights reserved.
+      </p>
+    </footer>
+
+    <script>
+      // Nav scroll
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      // Mobile nav
+      function toggleNav() {
+        document.getElementById("navLinks").classList.toggle("open");
+      }
+      function closeNav() {
+        document.getElementById("navLinks").classList.remove("open");
+      }
+
+      // Menu category tabs
+      const catBtns = document.querySelectorAll(".menu-cat-btn");
+      const menuSections = document.querySelectorAll(
+        ".menu-grid[data-section]",
+      );
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          catBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.dataset.cat;
+          menuSections.forEach((sec) => {
+            if (sec.dataset.section === cat) {
+              sec.classList.remove("menu-section-hidden");
+            } else {
+              sec.classList.add("menu-section-hidden");
+            }
+          });
+        });
+      });
+
+      // Fade-in on scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.15 },
+      );
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
